@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+private/
+data/raw/
+outputs/*
+!outputs/.gitkeep
+submissions/*
+!submissions/.gitkeep
+*.egg-info/

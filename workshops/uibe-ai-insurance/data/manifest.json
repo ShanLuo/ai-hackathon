@@ -1,0 +1,46 @@
+{
+  "seed": 2026,
+  "source_policies": 678013,
+  "source_cost_records": 26639,
+  "unmatched_cost_records_excluded": 195,
+  "policies_with_reported_vs_cost_record_count_difference": 9117,
+  "exposures_over_one_year_retained": 1224,
+  "sample_policies": 50000,
+  "sources": [
+    {
+      "openml_id": 41214,
+      "name": "freMTPL2freq",
+      "version": 1,
+      "licence": "CC0",
+      "url": "https://openml.org/data/v1/download/20649148/freMTPL2freq.arff",
+      "md5": "f8875568bf0ca622929105197e2db613",
+      "sha256": "a45363e056e2ea56408b38eeb9d4d04d7f6c6982eb7a14ed5e807c7c71807cdd"
+    },
+    {
+      "openml_id": 41215,
+      "name": "freMTPL2sev",
+      "version": 1,
+      "licence": "CC0",
+      "url": "https://openml.org/data/v1/download/20649149/freMTPL2sev.arff",
+      "md5": "24cc74449e3931cb1aad0d43a12e7a6e",
+      "sha256": "047632016b87e132247124f449a95d6d0e9f8ba05f2fe0947ef76ab8aaa10e0a"
+    }
+  ],
+  "sampling": "Uniform random sample of policies; no outcome balancing or capping",
+  "split": "SHA256 of all nine risk fields; modulo 10000: <6000 train, <8000 validation, else test",
+  "target": "ClaimCount = number of matched rows in freMTPL2sev; not original ClaimNb",
+  "files": {
+    "train.csv.gz": {
+      "rows": 30050,
+      "sha256": "3debe4cc17636d2f33fdfcafe1bad27ae7a82b217806c6590311e01987104e4b"
+    },
+    "validation.csv.gz": {
+      "rows": 9942,
+      "sha256": "5984c255e08340060666ba18b30639af299f338cdf0b105b9e8b070e60456731"
+    },
+    "test_features.csv.gz": {
+      "rows": 10008,
+      "sha256": "f404755fad013d04ad8da96fab8cee9869b1baf9b89d18bb9c5dddd8156bd51d"
+    }
+  }
+}

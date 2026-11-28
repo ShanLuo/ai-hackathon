@@ -1,0 +1,12 @@
+services:
+  workshop:
+    build: .
+    image: uibe-ai-insurance:2026
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - .:/workshop
+    environment:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    restart: "no"
