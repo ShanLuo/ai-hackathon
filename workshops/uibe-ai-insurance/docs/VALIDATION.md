@@ -11,14 +11,33 @@ Initial authoring validation: **28 November 2026**.
 - Notebook 04 created a complete 10,008-policy submission. The instructor scorer aligned and evaluated it against the separately held test labels. Test results are omitted from student material.
 - Validation reference tables and charts were generated from the code.
 
-## Not yet confirmed
+## GitHub Actions validation
 
-- Full Jupyter kernel/server execution was attempted here but the host blocks socket binding (both TCP and IPC). Therefore the socket-free notebook check is **not** evidence of a browser/Jupyter server smoke test.
-- This host has no Docker engine; a Docker build/start/persistence rehearsal has not been run here.
-- Native Windows, native macOS, Intel Mac and Apple silicon host operation have not been physically tested here.
-- The repository includes a GitHub Actions matrix for Linux, Windows and macOS Python 3.12, plus a Linux Docker job. A workflow file is **not a passing run**; check actual Actions results after publishing.
+The initial upload to `ShanLuo/ai-hackathon` passed all four jobs on **28 November 2026**:
+[Workshop checks, run 46194691368](https://github.com/ShanLuo/ai-hackathon/actions/runs/46194691368).
+The tested source commit is `c27abb339b37263ae6dd1a7bc913edf9e729d990`.
 
-Do not state that Docker or all host operating systems are certified. Before classroom delivery, run `scripts/execute_notebooks.py` in a normal environment, start Jupyter in a browser, verify saving after restart, and test the preinstalled/prebuilt setup offline on representative classroom devices.
+| Environment | Confirmed checks |
+|---|---|
+| Hosted Linux, Python 3.12 | Requirements installation, environment/data checks, all seven tests, reference models and all six notebooks in Jupyter kernels |
+| Hosted Windows, Python 3.12 | Requirements installation, environment/data checks, all seven tests, reference models and all six notebooks in Jupyter kernels |
+| Hosted macOS, Python 3.12 | Requirements installation, environment/data checks, all seven tests, reference models and all six notebooks in Jupyter kernels |
+| Linux Docker | Compose configuration, image build, all seven tests and all six notebooks in Jupyter kernels |
+
+After placing the workshop under `workshops/uibe-ai-insurance/`, the local seven-test suite and all 22 notebook code cells also passed, and the reference model metrics reproduced. All 47 uploaded files were checked against their local Git blob hashes. Instructor test labels and generated submissions were excluded.
+
+## Classroom checks still to complete
+
+The authoring host blocks socket binding, so its local notebook validation remains a socket-free IPython check. The GitHub runs above independently confirm full Jupyter-kernel execution on hosted runners.
+
+CI does not confirm browser interaction or classroom-machine readiness. Before delivery:
+
+- Start JupyterLab in a browser on representative Windows and Mac laptops, including the relevant Intel or Apple silicon architecture.
+- Rehearse the installed Python environment or Docker image without internet.
+- Save work, stop and restart the environment, and confirm that the files persist.
+- Check classroom-specific permissions, Docker/WSL setup and practical runtimes.
+
+Do not describe every host configuration as certified. Record the actual classroom-device checks below.
 
 ## Classroom rehearsal log
 
