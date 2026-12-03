@@ -26,6 +26,10 @@ The tested source commit is `c27abb339b37263ae6dd1a7bc913edf9e729d990`.
 
 After placing the workshop under `workshops/uibe-ai-insurance/`, the local seven-test suite and all 22 notebook code cells also passed, and the reference model metrics reproduced. All 47 uploaded files were checked against their local Git blob hashes. Instructor test labels and generated submissions were excluded.
 
+## Documentation review — 3 December 2026
+
+The setup paths were reviewed against `main` at commit `50aa5a875c427c45a9a2ab174a7bd2057e2f1566`. The installation and rehearsal commands are workshop-relative. The four successful historical CI jobs above were checked against the linked Actions run; they are not a fresh CI run on the reorganised tree. No push-triggered workflow run was returned for the reviewed main commit. This documentation review did not execute the workshop or certify any classroom device.
+
 ## Classroom checks still to complete
 
 The authoring host blocks socket binding, so its local notebook validation remains a socket-free IPython check. The GitHub runs above independently confirm full Jupyter-kernel execution on hosted runners.

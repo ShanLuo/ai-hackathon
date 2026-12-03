@@ -2,6 +2,8 @@
 
 ## Before distributing
 
+Run all host commands in this guide from `workshops/uibe-ai-insurance` inside the extracted repository. See [setup instructions](../docs/SETUP.md).
+
 1. Send the student repository/ZIP and setup instructions several days ahead. Ask each team to run notebook 00 before arriving.
 2. Keep `private/test_labels.csv.gz` in the separate instructor pack; it is excluded from Git and the student ZIP. Regenerate it with `python scripts/prepare_data.py` if needed. The open sources make it reconstructable, so describe this as a teaching holdout, not a secure contest.
 3. Rehearse on an actual Windows laptop and Mac, including any classroom login/network restrictions. Test Docker/native startup, the same Python requirements, all cells, saved outputs and offline reopening. The initial authoring environment cannot certify every host OS.
@@ -10,7 +12,7 @@
 
 ## Technical rehearsal commands
 
-Use the environment's Python (for example `.venv/bin/python` on Mac/Linux or `.\.venv\Scripts\python.exe` on Windows):
+Use the same virtual-environment interpreter used during installation. The commands below use `python` as shorthand: replace it with `.venv/bin/python` on macOS/Linux or `.\.venv\Scripts\python.exe` on Windows PowerShell (including the preparation and scoring commands). Alternatively, activate the environment before using `python`.
 
 ```sh
 python scripts/check_environment.py
@@ -21,7 +23,7 @@ python scripts/execute_notebooks.py
 
 The last command starts a clean kernel for each notebook and saves executed copies in `outputs/executed/`. `run_reference.py` never loads test labels. The default submission cell creates example files; do not confuse these with a student's final submission.
 
-Docker rehearsal: `docker compose config --quiet`, `docker compose build`, `docker compose up`, then check notebook execution in the browser. If distributing saved images, build/load them for the matching CPU architecture and test `docker compose up --no-build --pull never` with networking unavailable.
+Docker rehearsal: `docker compose config --quiet`, `docker compose build`, `docker compose up`, then check notebook execution in the browser. If distributing saved images, build/load them for the matching CPU architecture and test `docker compose up --no-build --pull never` with external internet unavailable (keep localhost access for Jupyter).
 
 ## During the introduction (13:30–13:50)
 
@@ -69,4 +71,4 @@ Use the four-part rubric in `docs/WORKSHOP_PLAN.md`. Award sound actuarial reaso
 
 ## Classroom validation record
 
-After a rehearsal, record date, OS/CPU, Python or Docker version, notebooks passed, offline startup, and file persistence in `docs/VALIDATION.md`. Do not label a platform “tested” based only on dependency documentation or CI configuration.
+After a rehearsal, record date, OS/CPU, Python or Docker version, notebooks passed, offline startup, and file persistence in `docs/VALIDATION.md`. Record physical classroom checks separately from hosted CI. Do not label a platform “tested” based only on dependency documentation or CI configuration.
